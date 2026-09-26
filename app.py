@@ -12,6 +12,9 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+# Import custom helpers
+from helpers import load_all_vacancies, create_pdf_report
+
 # ---------------------------------------------------------
 # Step 1: Configuration & Client Initialization
 # ---------------------------------------------------------
@@ -33,26 +36,6 @@ client = genai.Client(api_key=api_key)
 
 VACANCIES_DIR = "vacancies"
 
-
-# ---------------------------------------------------------
-# Step 2: Helper to Load All Vacancies from .txt Files
-# ---------------------------------------------------------
-def load_all_vacancies(directory_path: str) -> tuple[str, int]:
-    """Reads all .txt files from the directory and combines them into one string."""
-    if not os.path.exists(directory_path):
-        os.makedirs(directory_path)
-        return "", 0
-
-    txt_files = glob.glob(os.path.join(directory_path, "*.txt"))
-    combined_texts = []
-
-    for file_path in txt_files:
-        filename = os.path.basename(file_path)
-        with open(file_path, "r", encoding="utf-8") as f:
-            content = f.read().strip()
-            combined_texts.append(f"### VACANCY FILE: {filename}\n{content}")
-
-    return "\n\n---\n\n".join(combined_texts), len(txt_files)
 
 
 # ---------------------------------------------------------
@@ -169,16 +152,19 @@ if uploaded_files and st.button("Generate Recruiter Briefs", type="primary"):
                     )
                 )
 
-                # Render the generated report directly on screen
-                st.markdown(response.text)
+                # Strip the existing .pdf from the original filename
+                base_name = os.path.splitext(uploaded_file.name)[0]
+                
+                # Generate PDF bytes
+                pdf_data = create_pdf_report(base_name, response.text)
 
-                # Download button for the individual candidate brief
+                # Download real PDF
                 st.download_button(
-                    label=f"📥 Download Brief ({uploaded_file.name}.md)",
-                    data=response.text,
-                    file_name=f"Recruiter_Brief_{uploaded_file.name}.md",
-                    mime="text/markdown",
-                    key=f"dl_{uploaded_file.name}"
+                    label=f"📥 Download Recruiter Brief (PDF)",
+                    data=pdf_data,
+                    file_name=f"Recruiter_Brief_{base_name}.pdf",
+                    mime="application/pdf",
+                    key=f"dl_pdf_{base_name}"
                 )
 
             except Exception as e:
