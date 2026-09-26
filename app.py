@@ -31,7 +31,7 @@ if not api_key:
 # Initialize the Gemini client
 client = genai.Client(api_key=api_key)
 
-VACANCIES_DIR = "vacanties"
+VACANCIES_DIR = "vacancies"
 
 
 # ---------------------------------------------------------
