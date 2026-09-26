@@ -1,0 +1,14 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables & secrets
+.env
+
+# Candidate CVs (protect personal privacy)
+test_cvs/
+*.pdf
+
+# Streamlit local state
+.streamlit/
