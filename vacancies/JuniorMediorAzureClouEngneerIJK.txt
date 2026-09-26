@@ -1,0 +1,253 @@
+Skip naar content
+
+Open sitemap
+
+menu close
+
+Vacatures
+
+Vakgebieden
+
+Stage & traineeships
+
+Bedrijven
+
+Werkgeluk
+
+Contact
+
+Vacatures
+
+Vakgebieden
+
+Stage & traineeships
+
+Bedrijven
+
+Werkgeluk
+
+Contact
+
+account_circle Open/sluit het login en registreer menu
+
+arrow_back Terug naar overzicht
+
+(Junior+ / Medior) Azure Cloud Engineer
+
+IJK
+
+Solliciteer
+
+place Helmond
+
+psychology HBO
+
+watch_later 32 - 40
+
+wallet Max. € 5.262,00
+
+print share favorite_border
+
+Wil jij bouwen aan een betrouwbare, veilige en toekomstbestendige Azure-omgeving?
+
+Als Azure Cloud Engineer bij IJK werk je aan onze Azure-cloudomgeving en alles wat daarbij komt kijken. Van infrastructuur en monitoring tot identity & access management en security. Je zorgt ervoor dat onze ontwikkelteams kunnen rekenen op een stabiele en goed beheersbare omgeving én denkt actief mee over hoe we deze verder kunnen verbeteren.
+
+Wat ga je als Azure Cloud Engineer doen?
+
+Je komt terecht binnen onze afdeling Software Development. Je draagt zelfstandig bij aan het beheren, verbeteren en verder professionaliseren van onze Azure-omgeving. Je werkt daarbij nauw samen met de andere Cloud Engineer, developers, governance collega’s en andere collega’s. Je stemt keuzes en verbeteringen af, maar pakt binnen duidelijke kaders zelfstandig eigenaarschap op onderdelen van de Azure-omgeving. Je houdt je onder andere bezig met:
+
+Het zelfstandig beheren en verbeteren van onderdelen van onze Azure-cloudomgeving en bijbehorende infrastructuur;
+
+Het monitoren van onze Azure- en applicatie-infrastructuur en het signaleren en oplossen van afwijkingen, risico's en kwetsbaarheden;
+
+Het ondersteunen bij identity & access management binnen Azure en gekoppelde cloudvoorzieningen;
+
+Het ondersteunen van software development teams bij cloud-, security-, compliance- en IAM-vraagstukken;
+
+Het toepassen en verder verbeteren van cloudstandaarden, beveiligingsmaatregelen en beheerkaders;
+
+Het onderzoeken van nieuwe technieken en tooling en kijken hoe we deze binnen onze omgeving kunnen inzetten;
+
+Het opstellen en verbeteren van technische documentatie, procedures en werkinstructies;
+
+Het delen van je kennis met collega's en jezelf blijven ontwikkelen binnen het Azure- en DevOps-domein.
+
+Je krijgt daarbij steeds meer ruimte om zelf eigenaarschap te pakken over cloud-gerelateerde oplossingen en verbeteringen. Je hoeft dus niet alles al te weten: we vinden het juist belangrijk dat je nieuwsgierig bent en jezelf wilt blijven ontwikkelen.
+
+Naast het werk is er natuurlijk ook ruimte voor ontspanning en gezelligheid. We vinden het belangrijk dat je je collega's kent, elkaar makkelijk weet te vinden en samen successen viert. Of dat nu tijdens een teamuitje, een potje Mario Kart of gewoon tijdens de lunch is.
+
+Wat breng je mee?
+
+Je hebt al ervaring binnen het cloud-, infrastructuur- of softwaredomein en wilt je verder ontwikkelen als Azure Cloud Engineer. Je vindt het leuk om problemen uit te pluizen, denkt graag mee over verbeteringen en neemt verantwoordelijkheid voor je werk.
+
+Verder herken jij jezelf in het volgende:
+
+Je hebt hbo werk- en denkniveau;
+
+Je hebt minimaal 1-3 jaar relevante werkervaring binnen cloud, infrastructuur, systeembeheer of softwareontwikkeling in relatie tot cloudomgevingen;
+
+Je hebt aantoonbare kennis van en professionele ervaring met het beheren, inrichten of verbeteren van Microsoft Azure-omgevingen.
+
+Daarbij ben je bekend met onderwerpen als Azure DevOps, monitoring/logging, identity & access management en betrouwbaarheid, security en beheerbaarheid volgens Azure Well-Architected-principes.
+
+Affiniteit met security en compliance is belangrijk;
+
+Kennis van Infrastructure as Code, bij voorkeur OpenTofu, is een pré.
+
+Je bent analytisch en weet complexe cloud-vraagstukken te analyseren, risico’s af te wegen en prioriteiten te stellen in overleg met collega’s om zo te komen tot een passende oplossing;
+
+Je werkt gestructureerd, legt keuzes vast en zorgt dat beheerafspraken, documentatie en opvolging op orde zijn;
+
+Je werkt graag samen, maar kunt ook zelfstandig verantwoordelijkheid pakken;
+
+Je bent communicatief vaardig en kunt developers en niet-cloudspecialisten meenemen in o.a. je kennis, technische keuzes en risico-inschattingen;
+
+Je bent nieuwsgierig en wilt jezelf blijven ontwikkelen;
+
+Je beheerst de Nederlandse taal goed in woord en geschrift.
+
+Wat jij van IJK mag verwachten
+
+Bij IJK krijg je de ruimte om te groeien, verantwoordelijkheid te nemen en impact te maken. Je werkt met collega's die hun vak verstaan en elkaar graag helpen. Daarnaast kun je rekenen op:
+
+Een salaris tot maximaal €5.262,- bruto per maand, afhankelijk van je kennis en ervaring;
+
+Een flexibel keuzebudget van 19,7% (incl. 13e maand, vakantiegeld en een extra budget);
+
+20 vakantiedagen bij een fulltime dienstverband én de mogelijkheid om via het keuzebudget je verlof uit te breiden;
+
+Vergoedingen voor reiskosten, thuiswerken en een internetvergoeding van €30 netto per maand;
+
+Een jaarcontract voor 32 tot 40 uur per week, met uitzicht op vast;
+
+Iedere dag een gratis uitgebreid lunchbuffet en vers fruit;
+
+Een goede pensioenregeling en korting op sportabonnementen;
+
+✔ Bekijk het volledige arbeidsvoorwaardenpakket.
+
+Over IJK
+
+Wij maken HR, IT en bedrijfsvoering slimmer en efficiënter, zodat organisaties in overheid, onderwijs en zorg meer tijd hebben voor wat écht belangrijk is. Dat doen we met slimme HR-software én betrokken dienstverlening.
+
+De tijd van je leven
+
+Met bijna 250 collega's helpen we onze klanten vooruit en IJK groeit door. Bij IJK krijg je de ruimte om te leren, verantwoordelijkheid te nemen en samen impact te maken. We staan voor elkaar klaar, vieren successen en maken tijd voor verbinding. Zo heb je niet alleen een baan, maar de tijd van je leven, professioneel én persoonlijk.
+
+Alvast meer zien van de sfeer bij IJK? Bekijk dan eens onze Instagram of neem een kijkje in het pand.
+
+Interesse?
+
+Heb je inhoudelijke vragen over de functie? Neem dan gerust contact op met Eric Steuten, manager software development via eric.steuten@ijk.nl . Wil je meer weten over de sollicitatieprocedure of bespreken of deze rol goed bij jou past? Neem dan contact op met Roy Reutelingsperger, corporate recruiter, via vacatures@ijk.nl .
+
+Acquisitie naar aanleiding van deze vacature wordt niet gewaardeerd.
+
+Contactpersonen
+
+Roy Reutelingsperger
+
+person Contact Sollicitatieprocedure
+
+Corporate Recruiter phone_iphone +31619403536 mail roy.reutelingsperger@ijk.nl
+
+Eric Steuten
+
+person Contact Vacatureinhoud
+
+Manager Software Development mail eric.steuten@ijk.nl
+
+ES
+
+IJK
+
+IJK maakt HR-, IT- en bedrijfsvoeringprocessen efficiënter, zodat klanten in de overheid, het onderwijs en de zorg meer tijd hebben voor wat écht belangrijk is.
+
+Lees meer
+
+Sollicitatieformulier
+
+* verplicht veld Heb je al een account? Log eerst in om de sollicitatie aan je account te koppelen en velden automatisch in te vullen met de bij ons bekende gegevens
+
+Persoonsgegevens
+
+Aanhef
+
+Voornaam
+
+Tussenvoegsel
+
+Achternaam
+
+E-mailadres
+
+Herhaal e-mailadres
+
+Telefoonnummer
+
+Motivatiebrief *
+
+Ik wil graag mijn motivatiebrief uploaden en als bijlage toevoegen.
+
+Motivatiebrief moet tussen de 20 en 10.000 tekens bevatten.
+
+CV *
+
+Toegestane bestandstypen: PDF, DOC(X), ODT of RTF (max. 10MB).
+
+Bestand kiezen voor CV Geen bestand gekozen
+
+Social media toevoegen
+
+Hoe heb je deze vacature gevonden?
+
+Hoe heb je deze vacature gevonden?
+
+Ik ga akkoord met de privacyvoorwaarden
+
+Versturen
+
+Locatie: Vlamovenweg 4 4, 5708JV Helmond
+
+Solliciteer
+
+Wil je onze vacatures ontvangen?
+
+Registreer je dan!
+
+Registreer
+
+Vacatures
+
+Vakgebieden
+
+Stage & traineeships
+
+Bedrijven
+
+Werkgeluk
+
+Contact
+
+Account
+
+Inloggen
+
+Registreren
+
+(opent in nieuw tabblad)
+
+(opent in nieuw tabblad)
+
+(opent in nieuw tabblad)
+
+(opent in nieuw tabblad)
+
+Powered by TSF | Alle rechten voorbehouden © 2026
+
+Cookies (opent in nieuw tabblad) |
+
+Disclaimer (opent in nieuw tabblad) |
+
+Privacy (opent in nieuw tabblad) |
+
+Sitemap |
