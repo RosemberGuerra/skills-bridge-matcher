@@ -1,6 +1,7 @@
 import os
 import glob
 import re
+import time
 from fpdf import FPDF
 
 
@@ -113,3 +114,24 @@ def create_pdf_report(candidate_name: str, markdown_text: str) -> bytes:
             pdf.multi_cell(usable_width, 5.5, clean_text, new_x="LMARGIN", new_y="NEXT", wrapmode="CHAR")
 
     return bytes(pdf.output())
+
+
+def generate_content_with_retry(client, model, contents, config, max_retries=3, initial_delay=2):
+    """Retries generation if the API hits a 503 (high demand) or 429 (rate limit)."""
+    delay = initial_delay
+    for attempt in range(max_retries):
+        try:
+            return client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config
+            )
+        except Exception as e:
+            # Check for 503 (high demand) or 429 (rate limit)
+            err_msg = str(e)
+            if "503" in err_msg or "429" in err_msg or "UNAVAILABLE" in err_msg:
+                if attempt < max_retries - 1:
+                    time.sleep(delay)
+                    delay *= 2  # Exponential backoff (e.g., 2s, 4s, 8s)
+                    continue
+            raise e

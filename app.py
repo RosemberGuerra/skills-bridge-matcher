@@ -13,7 +13,7 @@ from google import genai
 from google.genai import types
 
 # Import custom helpers
-from helpers import load_all_vacancies, create_pdf_report
+from helpers import load_all_vacancies, create_pdf_report, generate_content_with_retry
 
 # ---------------------------------------------------------
 # Step 1: Configuration & Client Initialization
@@ -143,7 +143,8 @@ if uploaded_files and st.button("Generate Recruiter Briefs", type="primary"):
             # Call Gemini 2.5 Flash
             try:
                 # To this:
-                response = client.models.generate_content(
+                response = generate_content_with_retry(
+                    client=client,
                     model="gemini-3.8-flash",
                     contents=[pdf_part, analysis_prompt],
                     config=types.GenerateContentConfig(
