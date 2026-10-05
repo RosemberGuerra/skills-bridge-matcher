@@ -10,5 +10,9 @@ __pycache__/
 test_cvs/
 *.pdf
 
+# Vacancies (privacy)
+vacancies/
+
 # Streamlit local state
 .streamlit/
+
