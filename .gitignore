@@ -1,7 +1,9 @@
 # Python virtual environment
+.cv_cache/
 .venv/
 __pycache__/
 *.pyc
+
 
 # Environment variables & secrets
 .env

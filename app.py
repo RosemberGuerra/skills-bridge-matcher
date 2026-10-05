@@ -1,172 +1,202 @@
+import hashlib, pathlib, time
+
+CACHE_DIR = pathlib.Path(".cv_cache")
+CACHE_DIR.mkdir(exist_ok=True)
+DELAY_BETWEEN_CVS = 7  # seconds; raise it if you still get 429s
+
 import os
 import certifi
 
-# Fix Windows/Anaconda SSL missing certificate path
+# Windows / Anaconda SSL fix
 os.environ["SSL_CERT_FILE"] = certifi.where()
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 
-
-import glob
 import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-# Import custom helpers
-from helpers import load_all_vacancies, create_pdf_report, generate_content_with_retry
+from helpers import (
+    load_taxonomy,
+    extract_pdfs_from_zip,
+    generate_content_with_retry,
+    build_consolidated_pdf
+)
+from helper2 import generate_with_retry
+# ---------------------------------------------------------
+# Step 1: Initialization & Taxonomy Loading
+# ---------------------------------------------------------
+MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",  # last resort, lower quality
+]
 
-# ---------------------------------------------------------
-# Step 1: Configuration & Client Initialization
-# ---------------------------------------------------------
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 st.set_page_config(
-    page_title="Skills Bridge Lab — Talent Matcher",
-    page_icon="💼",
+    page_title="Skills Bridge Lab - Batch Candidate Profiler",
+    page_icon="📋",
     layout="wide"
 )
 
 if not api_key:
-    st.error("Missing `GEMINI_API_KEY`. Please set it in your `.env` file.")
+    st.error("Missing `GEMINI_API_KEY` in `.env`.")
     st.stop()
 
-# Initialize the Gemini client
 client = genai.Client(api_key=api_key)
+taxonomy_str = load_taxonomy("sectors_taxonomy.json")
 
-VACANCIES_DIR = "vacancies"
+# Initialize Session State
+if "candidate_results" not in st.session_state:
+    st.session_state.candidate_results = []
+if "consolidated_pdf_bytes" not in st.session_state:
+    st.session_state.consolidated_pdf_bytes = None
 
-
-
-# ---------------------------------------------------------
-# Step 3: UI Header & Vacancy Status
-# ---------------------------------------------------------
-st.title("Skills Bridge Lab — Contextual Talent Matcher")
-st.caption("Decision-support assistant for Driessen Groep, TIEC & Tilburg University")
-
-vacancies_pool, vacancy_count = load_all_vacancies(VACANCIES_DIR)
-
-# Sidebar with vacancy tracking
+# Sidebar Overview
 with st.sidebar:
-    st.header("Workspace Status")
-    if vacancy_count > 0:
-        st.success(f"✓ Loaded {vacancy_count} vacancy files from `/{VACANCIES_DIR}`")
+    st.header("Workshop Reference")
+    if taxonomy_str:
+        st.success("✓ `sectors_taxonomy.json` loaded")
     else:
-        st.warning(f"No `.txt` files found in `/{VACANCIES_DIR}` folder.")
+        st.error("Missing `sectors_taxonomy.json`. Run `generate_taxonomy.py` first.")
     
     st.divider()
     st.markdown("""
-    **Tracks Monitored:**
+    **Core Evaluation Tracks:**
     1. People & HR
     2. Digital & Technology
     3. Project, Process & Business Support
     """)
 
+st.title("Skills Bridge Lab - Candidate Skills & Sector Profiler")
+st.caption("Batch intake tool for Driessen Groep, TIEC & Tilburg University")
 
 # ---------------------------------------------------------
-# Step 4: Candidate CV Uploader
+# Step 2: Upload Zone (.ZIP or Multiple PDFs)
 # ---------------------------------------------------------
-uploaded_files = st.file_uploader(
-    "Upload Candidate CVs (PDF)",
-    type=["pdf"],
-    accept_multiple_files=True,
-    help="You can upload one or multiple international CVs at the same time."
-)
+upload_choice = st.radio("Choose upload format:", ["ZIP file (Folder of CVs)", "Select Multiple PDFs"], horizontal=True)
+
+raw_cv_files = []  # List of tuples: (filename, bytes)
+
+if upload_choice == "ZIP file (Folder of CVs)":
+    uploaded_zip = st.file_uploader("Upload a .zip file containing candidate CVs", type=["zip"])
+    if uploaded_zip:
+        raw_cv_files = extract_pdfs_from_zip(uploaded_zip.getvalue())
+        st.info(f"Extracted {len(raw_cv_files)} PDF CVs from `{uploaded_zip.name}`")
+else:
+    uploaded_pdfs = st.file_uploader("Upload multiple PDF CVs", type=["pdf"], accept_multiple_files=True)
+    if uploaded_pdfs:
+        raw_cv_files = [(f.name, f.getvalue()) for f in uploaded_pdfs]
+
+process_btn = st.button("Process All Candidates & Generate Consolidated PDF", type="primary")
 
 # ---------------------------------------------------------
-# Step 5: Core Processing & LLM Inference
+# Step 3: LLM Inference Pipeline
 # ---------------------------------------------------------
-if uploaded_files and st.button("Generate Recruiter Briefs", type="primary"):
-    if vacancy_count == 0:
-        st.error("Please add at least one `.txt` file to the `vacancies` directory before running.")
+if process_btn and raw_cv_files:
+    if not taxonomy_str:
+        st.error("Cannot proceed without `sectors_taxonomy.json`.")
         st.stop()
 
-    # System instruction tailored to Skills Bridge Lab philosophy
     system_instruction = """
-    You are an expert talent strategist supporting the 'Skills Bridge Lab' in Helmond (Driessen Groep, TIEC, Tilburg University).
-    Candidates are international professionals in Brabant whose skills are often underutilized due to unfamiliar job titles, non-Dutch diplomas, or developing language skills.
-    
-    Your role is NOT to reject or score candidates. Your role is a Contextual Lens:
-    1. Translate their international experience into Dutch market equivalents (MBO/HBO/WO depth, direct outcome-focused phrasing).
-    2. Map them to Driessen Groep's 3 tracks (People & HR, Digital & Tech, Project/Process Support).
-    3. Highlight underutilized strengths.
-    4. Provide recruiters with concrete observation points and exploratory questions for practical lab sessions.
-    Keep your tone professional, constructive, and grounded strictly in the provided CV facts.
+    You are an expert workforce taxonomist and career strategist supporting the Skills Bridge Lab in Helmond 
+    (an initiative by Driessen Groep, TIEC, and Tilburg University).
+    Your task is to analyze an international candidate's CV and produce an objective, concise 1-page competency profile 
+    grounded strictly in the provided 3-sector taxonomy.
     """
 
-    for uploaded_file in uploaded_files:
-        st.divider()
-        st.subheader(f"📄 Candidate Report: {uploaded_file.name}")
+    st.session_state.candidate_results = []
+    progress_bar = st.progress(0)
+    status_text = st.empty()
 
-        with st.spinner(f"Analyzing {uploaded_file.name} against open vacancies..."):
-            # Prepare the PDF as a binary part for Gemini
-            pdf_bytes = uploaded_file.getvalue()
-            pdf_part = types.Part.from_bytes(
-                data=pdf_bytes,
-                mime_type="application/pdf"
-            )
+    for idx, (filename, file_bytes) in enumerate(raw_cv_files):
+        status_text.text(f"Analyzing {idx + 1}/{len(raw_cv_files)}: {filename}...")
+        
+        pdf_part = types.Part.from_bytes(data=file_bytes, mime_type="application/pdf")
+        
+        prompt = f"""
+        Analyze this candidate's CV against the Skills Bridge Lab 3-sector taxonomy provided below.
+        
+        ### SECTOR TAXONOMY REFERENCE:
+        {taxonomy_str}
 
-            # Construct the prompt
-            analysis_prompt = f"""
-            Analyze the attached candidate CV PDF and evaluate them against the pool of open vacancies provided below.
+        ---
 
-            ### OPEN VACANCIES POOL:
-            {vacancies_pool}
+        Output a concise, 1-page recruiter summary strictly following this Markdown schema:
 
-            ---
+        ## 1. Candidate Snapshot
+        * **Dutch Working Profile:** [MBO-4 | HBO | WO equivalent level with 1-sentence Dutch market translation]
+        * **Language Readiness:** [English level; Dutch A2-B1 readiness indicator]
 
-            Please produce a structured Recruiter Brief using the following Markdown sections:
+        ## 2. Sector Alignment (Driessen Groep Tracks)
+        * **Primary Match:** [People & HR | Digital & Technology | Project, Process & Business Support]
+        * **Secondary Match (if any):** [Track Name]
+        * **Alignment Rationale:** (2 sentences explaining why their past experience naturally funnels here)
 
-            ## 1. Candidate Snapshot & Market Translation
-            * **Dutch Labor Market Headline:** (A 1-sentence title capturing their core capability in Dutch market terminology).
-            * **Estimated Dutch Working Profile:** (MBO-4, HBO, or WO equivalent based on practical vs. theoretical depth).
-            * **Language & Communication Readiness:** (English fluency and readiness for hybrid Dutch A2-B1 workplace environments).
+        ## 3. Skills Matrix (Explicit vs. Inferred)
+        * **Hard Skills (Explicit from CV):** [List 3-5 confirmed tools, technical workflows, or methodologies]
+        * **Hard Skills (Inferred / Latent):** [List 2-3 unstated skills they must possess given their stated project scope]
+        * **Soft Skills (Explicit from CV):** [List 2-3 stated interpersonal/operational traits]
+        * **Soft Skills (Inferred / Latent):** [List 2-3 traits implied by cross-functional or international career history]
 
-            ## 2. Track Alignment (Driessen Groep Focus)
-            * **Primary Track:** [People & HR | Digital & Technology | Project, Process & Business Support]
-            * **Secondary Track (if applicable):** [Track Name]
-            * **Transferable Core Strengths:** (3-4 clear capabilities).
-            * **Underutilized / Hidden Capabilities:** (Skills, tools, or scale of past responsibilities often overlooked from their foreign title).
+        ## 4. Taxonomy Fit & Growth Areas
+        * **Confirmed Benchmark Skills:** [Matched items directly present in the chosen sector's benchmark list]
+        * **Bridgeable Gaps / Workshop Focus:** [1-2 high-value skills or Dutch onboarding aspects to explore in Session 1]
+        """
 
-            ## 3. Vacancy & Traineeship Recommendations
-            *For the top 1-2 most realistic matches from the vacancies pool:*
-            * **Role Title:**
-              - *Why this matches:*
-              - *Unique value of underutilized skills:*
-              - *Bridgeable gaps / Onboarding needs:* (e.g., Dutch language transition, specific tooling).
+        try:
+            key = hashlib.sha256(file_bytes).hexdigest()
+            cache_file = CACHE_DIR / f"{key}.md"
 
-            ## 4. Helmond Lab Observer Guide (Sessions 2 & 3)
-            * **What to observe during group challenges:** (2 concrete behavioral signals).
-            * **Targeted conversational questions for recruiter:** (2 questions validating underutilized experience).
-            """
-
-            # Call Gemini 2.5 Flash
-            try:
-                # To this:
-                response = generate_content_with_retry(
+            if cache_file.exists():                      # already done, costs nothing
+                text = cache_file.read_text(encoding="utf-8")
+            else:
+                response = generate_with_retry(
                     client=client,
-                    model="gemini-3.8-flash",
-                    contents=[pdf_part, analysis_prompt],
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        temperature=0.2
-                    )
+                    models=MODELS,
+                    contents=[pdf_part, prompt],         # CV is now actually sent
+                    system_instruction=system_instruction,
                 )
+                text = response.text
+                cache_file.write_text(text, encoding="utf-8")
+                time.sleep(DELAY_BETWEEN_CVS)            # pace the requests
 
-                # Strip the existing .pdf from the original filename
-                base_name = os.path.splitext(uploaded_file.name)[0]
-                
-                # Generate PDF bytes
-                pdf_data = create_pdf_report(base_name, response.text)
+            st.session_state.candidate_results.append({
+                "name": os.path.splitext(filename)[0],
+                "filename": filename,
+                "text": text,
+            })
+        except Exception as e:
+            st.error(f"Error analyzing {filename}: {e}")
 
-                # Download real PDF
-                st.download_button(
-                    label=f"📥 Download Recruiter Brief (PDF)",
-                    data=pdf_data,
-                    file_name=f"Recruiter_Brief_{base_name}.pdf",
-                    mime="application/pdf",
-                    key=f"dl_pdf_{base_name}"
-                )
+        progress_bar.progress((idx + 1) / len(raw_cv_files))
 
-            except Exception as e:
-                st.error(f"Error processing {uploaded_file.name}: {str(e)}")
+    status_text.text("Building consolidated multi-page PDF...")
+    st.session_state.consolidated_pdf_bytes = build_consolidated_pdf(st.session_state.candidate_results)
+    status_text.success("✓ Batch processing complete!")
+
+# ---------------------------------------------------------
+# Step 4: Render UI & Consolidated Download
+# ---------------------------------------------------------
+if st.session_state.candidate_results and st.session_state.consolidated_pdf_bytes:
+    st.divider()
+    
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        st.subheader(f"Processed Candidates ({len(st.session_state.candidate_results)})")
+    with col2:
+        st.download_button(
+            label="📥 Download Consolidated PDF (1 Page Per Candidate)",
+            data=st.session_state.consolidated_pdf_bytes,
+            file_name="Skills_Bridge_Lab_All_Candidates_Brief.pdf",
+            mime="application/pdf",
+            type="primary"
+        )
+
+    # Display on-screen expandable cards
+    for item in st.session_state.candidate_results:
+        with st.expander(f"Candidate: {item['name']} ({item['filename']})", expanded=False):
+            st.markdown(item["text"])
