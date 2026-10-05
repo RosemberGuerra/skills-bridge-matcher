@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "lab": "Skills Bridge Lab - Helmond",
+  "partners": [
+    "Driessen Groep",
+    "TIEC",
+    "Tilburg University"
+  ],
+  "sectors": {
+    "people_and_hr": {
+      "name": "People & HR",
+      "description": "Drives strategic talent acquisition, workforce mobility, sustainable employability (duurzame inzetbaarheid), and complex payroll governance across the public and healthcare domains.",
+      "common_roles": [
+        "Recruiter / Consulent Mens & Werk",
+        "Casemanager Verzuim",
+        "Re-integratieadviseur / Adviseur Mens, Werk & Mobiliteit",
+        "Salarisadviseur / Senior Salarisadviseur",
+        "Bedrijfsarts",
+        "HR-Assistent",
+        "Accountmanager Arbeidsmobiliteit & Arbodienstverlening"
+      ],
+      "benchmark_hard_skills": [
+        "Wet verbetering Poortwachter (WvP) & Ziektewet / Eigenrisicodragerschap",
+        "Spoor 1, 2 en 3 re-integratiemethodieken en Van-Werk-Naar-Werk trajecten",
+        "Praktijkdiploma Loonadministratie (PDL) en Vakopleiding Payroll Services (VPS)",
+        "AFAS Profit Payroll & HRM softwaremodules",
+        "Casemanagement en verzuimanalyse (CROV / ROw registraties)",
+        "Arbeidsmarktcommunicatie en talent sourcing methodieken",
+        "Arbeidsrecht en CAO-interpretatie binnen overheid, onderwijs en zorg",
+        "Medische oordeelsvorming, belastbaarheid en taakdelegatiestructuren (BIG)"
+      ],
+      "benchmark_soft_skills": [
+        "Empathisch luisteren en persoonsgerichte gespreksvoering",
+        "Overtuigingskracht en adviesvaardigheid richting directie en management",
+        "Regievoering en doortastendheid in complexe dossiers",
+        "Klant- en servicegerichtheid in een driehoeksrelatie",
+        "Netwerkvaardigheid en commerciële verbindingskracht",
+        "Veerkracht en stressbestendigheid bij veranderende wetgeving of tegenslag"
+      ],
+      "market_level_indicators": {
+        "mbo_4": "Operationele personeels- en salarisadministratie, contractverwerking, mutatiebeheer en eerste lijns kandidaatselectie en vacaturemailboxbeheer.",
+        "hbo": "Zelfstandig casemanagement verzuim, payroll consultancy, arbeidsmobiliteitsbegeleiding, relatiebeheer en tactische talent matching voor publieke sleutelrollen.",
+        "wo": "Complexe sociaal-medische analyses (Bedrijfsarts/BIG), strategische advisering over duurzame inzetbaarheid, organisatiebreed verzuimbeleid en strategisch arbeidsmarktexpertise."
+      }
+    },
+    "digital_and_technology": {
+      "name": "Digital & Technology",
+      "description": "Focuses on cloud infrastructure architecture, functional enterprise application management, cybersecurity resilience, and automated quality engineering to empower digital workplace efficiency.",
+      "common_roles": [
+        "Azure Cloud Engineer",
+        "Information Security Officer (ISO)",
+        "Functioneel Beheerder AFAS Profit",
+        "E-HRM Adviseur",
+        "Software Tester",
+        "AFAS Profit Payroll Consultant",
+        "Junior Accountmanager (Software / IT Solutions)"
+      ],
+      "benchmark_hard_skills": [
+        "Microsoft Azure Cloud Infrastructure & Azure Well-Architected Framework",
+        "AFAS Profit, InSite & OutSite configuratie en functioneel beheer",
+        "ISO 27001 normenkaders en NIS2-wetgeving",
+        "Identity & Access Management (IAM), RBAC en security logging/monitoring",
+        "Geautomatiseerd softwaretesten met Playwright, TypeScript en ISTQB CTFL standaarden",
+        "Azure DevOps, CI/CD tooling, Git en Visual Studio",
+        "Infrastructure as Code (IaC) tooling (waaronder OpenTofu of Terraform)",
+        "Vulnerability management, netwerkbeveiliging en phishing platforms"
+      ],
+      "benchmark_soft_skills": [
+        "Analytisch en diepgaand probleemoplossend denkvermogen",
+        "Didactische vaardigheden en kennisoverdracht via gebruikerstrainingen",
+        "Kwaliteitsbewustzijn en constructief-kritische houding",
+        "Multidisciplinaire samenwerking in agile en Scrum ontwikkelteams",
+        "Vertalen van complexe technische architectuur naar begrijpelijke business context",
+        "Proactieve pioniersmentaliteit en continue leergierigheid"
+      ],
+      "market_level_indicators": {
+        "mbo_4": "Eerstelijns applicatie- en werkplekondersteuning, technisch routinebeheer en basis validatietests van softwarefuncties.",
+        "hbo": "Zelfstandige inrichting en optimalisatie van AFAS ERP/HRM-omgevingen, cloud infrastructure engineering, geautomatiseerde end-to-end software testing en beveiligingsauditing.",
+        "wo": "Security governance en enterprise risicomanagement (CISM/ISO 27001), cloud enterprise architectuur, complexe API- en ketenintegraties en AI/data governance kaders."
+      }
+    },
+    "project_process_and_business_support": {
+      "name": "Project, Process & Business Support",
+      "description": "Steers procurement governance, financial control, contract compliance, flexible staffing vendor management, and business operational support across public sector ecosystems.",
+      "common_roles": [
+        "Tendermanager / Bidmanager",
+        "Senior MSP Consultant",
+        "Backoffice Consulent Contractmanagement",
+        "Financial Controller",
+        "Bedrijfsjurist",
+        "Recruitmentplanner Onderwijs"
+      ],
+      "benchmark_hard_skills": [
+        "Vendor Management Systems (VMS) zoals Nétive",
+        "Aanbestedingsrecht, Dynamische Aankoopsystemen (DAS) en raamovereenkomsten",
+        "Wet- en regelgeving externe inhuur (Wet DBA, inleenvoorwaarden, MSP- en brokerprocessen)",
+        "Financiële consolidatie, cashflowrapportages en periodieke maandaflsluitingen",
+        "Contractrecht, algemene voorwaarden en corporate compliance kaders",
+        "AI-gestuurde bidmanagement- en tendersoftware",
+        "Interne beheersmaatregelen (internal controls) en auditvoorbereiding (RA/RC standaarden)",
+        "Capaciteitsplanning en resource scheduling systemen"
+      ],
+      "benchmark_soft_skills": [
+        "Uiterste procesnauwkeurigheid en oog voor detail en wetmatigheid",
+        "Resultaatgericht projectmanagement onder strikte tender- en sluitingsdeadlines",
+        "Strategisch stakeholdermanagement in complexe publieke besluitvormingscircuits",
+        "Commerciële schrijf- en overtuigingskracht bij aanbiedingen",
+        "Oplossingsgericht schakelen bij ad-hoc proceswijzigingen en calamiteiten",
+        "Integriteit en contractuele onderhandelingsvaardigheid"
+      ],
+      "market_level_indicators": {
+        "mbo_4": "Operationele roosterplanning van surveillanten en interim personeel, administratief contractbeheer, data-invoer en dossiervorming in backoffice-omgevingen.",
+        "hbo": "End-to-end regie over MSP inhuurprocessen, VMS-beheer, coördinatie van financiële workflows, contractmanagement en bidmanagement van regionale aanbestedingen.",
+        "wo": "Strategische leiding over miljoenen-aanbestedingstrajecten, corporate governance en juridische arbitrage (Bedrijfsjurist), concernbrede consolidaties en strategische financial controlling."
+      }
+    }
+  }
+}

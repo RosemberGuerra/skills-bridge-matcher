@@ -3,6 +3,7 @@ import glob
 import re
 import time
 from fpdf import FPDF
+import time
 
 
 def sanitize_text(text: str) -> str:
@@ -135,3 +136,5 @@ def generate_content_with_retry(client, model, contents, config, max_retries=3, 
                     delay *= 2  # Exponential backoff (e.g., 2s, 4s, 8s)
                     continue
             raise e
+
+
