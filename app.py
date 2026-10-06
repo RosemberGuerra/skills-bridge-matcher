@@ -145,6 +145,13 @@ if process_btn and raw_cv_files:
         ## 4. Taxonomy Fit & Growth Areas
         * **Confirmed Benchmark Skills:** [Matched items directly present in the chosen sector's benchmark list]
         * **Bridgeable Gaps / Workshop Focus:** [1-2 high-value skills or Dutch onboarding aspects to explore in Session 1]
+        
+        ## 5. Coach Verification Questions
+        Write a maximum of 4 questions in total, each one sentence, that a career coach could ask this candidate in Session 1:
+        * **Verify inferred skills (2 questions):** [Each question checks one of the inferred/latent hard or soft skills from section 3. Start with the skill in brackets, e.g. "[Stakeholder management]", then ask for a concrete example, such as "Tell me about a time when..."]
+        * **Verify bridgeable gaps (2 questions):** [Each question checks one gap from section 4, such as current level, past exposure or willingness to learn. Start with the gap in brackets.]
+
+        Question rules: base each question on this candidate's actual CV, not generic interview questions. Ask open, experience-based questions. Do not ask about skills the CV already states explicitly. Do not ask about age, family situation, nationality, religion, health or residence/visa status.
         """
 
         try:
