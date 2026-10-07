@@ -18,3 +18,5 @@ vacancies/
 # Streamlit local state
 .streamlit/
 
+.claude/
+.agents/
