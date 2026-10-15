@@ -23,6 +23,11 @@ from helpers import (
     build_consolidated_pdf
 )
 from helper2 import generate_with_retry
+
+import re
+
+def natural_key(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
 # ---------------------------------------------------------
 # Step 1: Initialization & Taxonomy Loading
 # ---------------------------------------------------------
@@ -112,13 +117,18 @@ if process_btn and raw_cv_files:
     progress_bar = st.progress(0)
     status_text = st.empty()
 
+    #NEW: sort candidates in natural order (1, 2, ... 10)
+    raw_cv_files.sort(key=lambda f: natural_key(f[0]))
+
     for idx, (filename, file_bytes) in enumerate(raw_cv_files):
         status_text.text(f"Analyzing {idx + 1}/{len(raw_cv_files)}: {filename}...")
         
         pdf_part = types.Part.from_bytes(data=file_bytes, mime_type="application/pdf")
         
         prompt = f"""
-        Analyze this candidate's CV against the Skills Bridge Lab 3-sector taxonomy provided below.
+        Analyze this candidate's document against the Skills Bridge Lab 3-sector taxonomy provided below.
+        The document is anonymized and has two parts: the candidate's CV information and the candidate's written answers to intake questions. 
+        Treat both as evidence: skills or experience stated in either part count as explicit. Never output or guess a name, gender, age, nationality or other personal detail; refer to the person only as "the candidate".
         
         ### SECTOR TAXONOMY REFERENCE:
         {taxonomy_str}
@@ -137,9 +147,9 @@ if process_btn and raw_cv_files:
         * **Alignment Rationale:** (2 sentences explaining why their past experience naturally funnels here)
 
         ## 3. Skills Matrix (Explicit vs. Inferred)
-        * **Hard Skills (Explicit from CV):** [List 3-5 confirmed tools, technical workflows, or methodologies]
+        * **Hard Skills (Explicit from CV or answers):** [List 3-5 confirmed tools, technical workflows, or methodologies]
         * **Hard Skills (Inferred / Latent):** [List 2-3 unstated skills they must possess given their stated project scope]
-        * **Soft Skills (Explicit from CV):** [List 2-3 stated interpersonal/operational traits]
+        * **Soft Skills (Explicit from CV or answers):** [List 2-3 stated interpersonal/operational traits]
         * **Soft Skills (Inferred / Latent):** [List 2-3 traits implied by cross-functional or international career history]
 
         ## 4. Taxonomy Fit & Growth Areas
@@ -147,15 +157,16 @@ if process_btn and raw_cv_files:
         * **Bridgeable Gaps / Workshop Focus:** [1-2 high-value skills or Dutch onboarding aspects to explore in Session 1]
         
         ## 5. Coach Verification Questions
-        Write a maximum of 4 questions in total, each one sentence, that a career coach could ask this candidate in Session 1:
-        * **Verify inferred skills (2 questions):** [Each question checks one of the inferred/latent hard or soft skills from section 3. Start with the skill in brackets, e.g. "[Stakeholder management]", then ask for a concrete example, such as "Tell me about a time when..."]
-        * **Verify bridgeable gaps (2 questions):** [Each question checks one gap from section 4, such as current level, past exposure or willingness to learn. Start with the gap in brackets.]
+        Write exactly 6 questions, one sentence each (max 25 words), for a career coach to ask in Session 1:
+        * **Verify inferred skills (3 questions):** [Each checks one inferred/latent hard or soft skill from section 3. Start with the skill in brackets, then ask for a concrete example, such as "Tell me about a time when..."]
+        * **Verify bridgeable gaps (3 questions):** [Each checks one gap from section 4: current level, past exposure or willingness to learn. Start with the gap in brackets.]
 
-        Question rules: base each question on this candidate's actual CV, not generic interview questions. Ask open, experience-based questions. Do not ask about skills the CV already states explicitly. Do not ask about age, family situation, nationality, religion, health or residence/visa status.
+        Question rules: build each question on this candidate's actual CV and answers. Where an answer is vague, thin or doesn't match the CV, that is the best place to probe. Do not ask about anything the CV or answers already state clearly. 
+        Use open, experience-based questions. Do not ask about age, family situation, nationality, religion, health or residence/visa status.
         """
 
         try:
-            key = hashlib.sha256(file_bytes).hexdigest()
+            key = hashlib.sha256(file_bytes + prompt.encode("utf-8")).hexdigest()
             cache_file = CACHE_DIR / f"{key}.md"
 
             if cache_file.exists():                      # already done, costs nothing
