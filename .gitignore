@@ -20,3 +20,8 @@ vacancies/
 
 .claude/
 .agents/
+
+# Local Cache & Candidate Data (PII Protection)
+*.zip
+data/
+!sample_data/*.pdf
